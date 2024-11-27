@@ -1,61 +1,107 @@
-.App {
-  text-align: center;
+/* Ensure the root container takes up the full viewport height */
+html, body {
+  height: 100%;
+  margin: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* The table wrapper should take up the remaining space */
+.table-class {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  height: 100%;
+  padding: 20px;
+  background-color: #f4f7fc;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 0;
+}
+
+/* Dropdown and checkbox container */
+.table-class > div {
+  margin-bottom: 10px;
+  border-radius: 20px;
+}
+
+/* Table container should take all remaining space */
+.table-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  height: 100%
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: inherit black;
+  /* border: 1px solid black; */
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  table-layout: fixed;  /* To prevent table from being too wide */
+}
+
+thead {
+  background-color: #4CAF50;
   color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.table-class{
-  font-size: 13px
-}
-
-th{
-  background-color: rgb(81, 226, 81);
-}
-
-h1{
-  height: 70px;
-  align-content: center;
-  font-size: 30px;
-  padding: 10px;
-  color: white;
-  background-color: rgba(0,0,0,0.8);
-  position: sticky;
+  text-align: left;
+  /* position: sticky; */
   top: 0;
-  z-index: 1000;
-  transition: ease-in(0.2s); 
-  backdrop-filter: blur(4px);
-  margin-bottom: 30px;
+  position:sticky;
+  
+  z-index: 2; /* Ensures the header stays above the table body */
+}
+
+th, td {
+  padding: 12px;
+  font-size: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+tbody tr td {
+  word-wrap: break-word;
+}
+
+tbody tr td:first-child {
+  color: #333;
+  font-weight: bold;
+}
+
+tbody tr td:last-child {
+  color: blue;
+  font-style: italic;
+}
+
+tbody tr td:nth-child(2) {
+  color: black;
+  font-weight: normal;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+}
+
+
+
+.main-table{
+  width: "100%";
+  /* borderCollapse: "collapse"; */
+  font-size: 30px;
+    border: "1px solid #ddd";
+  height: '100%';
 }
